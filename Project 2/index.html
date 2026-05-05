@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Body as Diesel – Microsite</title>
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --bg-alt: #111319;
+      --fg: #f3f3f3;
+      --muted: #a0a3aa;
+      --accent: #d0b26f;
+      --line: #3a3d45;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-title: "Oswald", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #181b22 0, #05060a 55%);
+      color: var(--fg);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .frame {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 24px 28px 32px;
+      border: 1px solid var(--line);
+      position: relative;
+      background: linear-gradient(135deg, var(--bg-alt), var(--bg));
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .frame::before,
+    .frame::after {
+      content: "";
+      position: absolute;
+      border: 1px solid var(--line);
+      pointer-events: none;
+    }
+
+    .frame::before {
+      inset: 10px 18px;
+      border-top: none;
+      border-bottom: none;
+    }
+
+    .frame::after {
+      inset: 18px 10px;
+      border-left: none;
+      border-right: none;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr);
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 800px) {
+      header {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .title-block {
+      border: 1px solid var(--line);
+      padding: 18px 20px;
+      text-align: center;
+      position: relative;
+      background: #090a0f;
+    }
+
+    .title-block::before,
+    .title-block::after {
+      content: "";
+      position: absolute;
+      height: 1px;
+      width: 26%;
+      background: var(--line);
+      top: 10px;
+    }
+
+    .title-block::before {
+      left: 10px;
+    }
+
+    .title-block::after {
+      right: 10px;
+    }
+
+    .site-title {
+      font-family: var(--font-title);
+      letter-spacing: 0.18em;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .site-subtitle {
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .site-tagline {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-body {
+      border: 1px solid var(--line);
+      padding: 18px 20px;
+      background: #090a0f;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-text {
+      font-size: 0.9rem;
+      color: var(--fg);
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-button {
+      flex: 1 1 150px;
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      color: var(--muted);
+      background: #090a0f;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease,
+        transform 0.12s ease;
+    }
+
+    .nav-button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(208, 178, 111, 0.16), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .nav-button:hover {
+      color: var(--fg);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .nav-button:hover::before {
+      opacity: 1;
+    }
+
+    .nav-button.active {
+      color: var(--fg);
+      border-color: var(--accent);
+      background: #101118;
+    }
+
+    main {
+      border: 1px solid var(--line);
+      padding: 20px 22px 18px;
+      background: #090a0f;
+      min-height: 320px;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-title-block {
+      text-align: center;
+      margin-bottom: 18px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.9rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .section-title-block::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 120px;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.2fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 800px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .text-block {
+      font-size: 0.9rem;
+      color: var(--fg);
+    }
+
+    .text-block p + p {
+      margin-top: 10px;
+    }
+
+    .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      padding: 10px 10px 12px;
+      background: #05060a;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(208, 178, 111, 0.12),
+        transparent 55%,
+        rgba(0, 0, 0, 0.6)
+      );
+      mix-blend-mode: soft-light;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .card-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 4px;
+      color: var(--fg);
+    }
+
+    .card-body {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-tagline {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.65rem;
+      color: var(--muted);
+      padding-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header>
+      <div class="title-block">
+        <div class="site-title">The Body as Diesel</div>
+        <div class="site-subtitle">Where the Body Meets the Machine</div>
+        <div class="site-tagline">A Study in Industrial Flesh</div>
+      </div>
+      <div class="hero-body">
+        <div class="hero-label">Intro</div>
+        <div class="hero-text">
+          In a world shaped by engines, smoke, and the weight of industry, the body
+          becomes the first surface that meets the machine. Dieselpunk imagines a
+          future built from the grit of the past—an era where metal outlasts memory
+          and clothing becomes a form of quiet protection. Here, fashion is not
+          ornamental; it is functional, defensive, and deeply personal.
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <button class="nav-button active" data-target="overview">Overview</button>
+      <button class="nav-button" data-target="visual-style">Visual Style</button>
+      <button class="nav-button" data-target="meaning">Meaning</button>
+    </nav>
+
+    <main>
+      <!-- CONTENT PAGE 1: OVERVIEW -->
+      <section id="overview" class="active">
+        <div class="section-title-block">
+          <div class="section-title">Overview</div>
+          <div class="section-subtitle">What is Dieselpunk?</div>
+        </div>
+
+        <div class="two-col">
+          <div class="text-block">
+            <p>
+              Dieselpunk is a retro‑futurist subculture rooted in the industrial
+              imagination of the early twentieth century. It blends the grit of
+              interwar machinery with the sleek geometry of Art Deco, creating a
+              world where engines, smoke, and pressure shape daily life. Instead of
+              polished digital futures, dieselpunk embraces analog mechanisms,
+              visible rivets, and the weight of metal.
+            </p>
+            <p>
+              Its community is built from makers, cosplayers, designers, and
+              storytellers who are drawn to alternate histories and the tactile
+              intimacy of worn materials. They inhabit a world defined by conflict
+              and endurance, where clothing becomes a form of protection and
+              identity.
+            </p>
+
+            <div class="label">Who belongs to this world?</div>
+            <div class="grid-cards">
+              <div class="card">
+                <div class="card-title">Makers &amp; Builders</div>
+                <div class="card-body">
+                  People who weld, stitch, kitbash, and repair—treating objects as
+                  systems to be opened and re‑assembled.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">Cosplayers &amp; Artists</div>
+                <div class="card-body">
+                  Costumers, illustrators, and storytellers who inhabit alternate
+                  timelines through clothing and visual narrative.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">Analog Tech Fans</div>
+                <div class="card-body">
+                  Enthusiasts of radios, gauges, vacuum tubes, and tactile
+                  interfaces that show their mechanisms openly.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">Noir &amp; Alt‑History Lovers</div>
+                <div class="card-body">
+                  People drawn to smoky streets, moral ambiguity, and speculative
+                  histories built from real industrial pasts.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-block">
+            <div class="label">Industrial Imagery</div>
+            <p>
+              Factories, rail yards, airfields, and underground clubs form the
+              backdrop of dieselpunk. These spaces are dense with pipes, cables,
+              smoke, and light—environments where the body is always negotiating
+              with machinery and infrastructure.
+            </p>
+            <p>
+              The subculture treats these spaces not just as scenery, but as
+              pressure systems that shape how people move, dress, and endure.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-tagline">Clothing as Identity &amp; Armor</div>
+      </section>
+
+      <!-- CONTENT PAGE 2: VISUAL STYLE -->
+      <section id="visual-style">
+        <div class="section-title-block">
+          <div class="section-title">Visual Style</div>
+          <div class="section-subtitle">Fashion as Armor</div>
+        </div>
+
+        <div class="two-col">
+          <div class="text-block">
+            <p>
+              The visual style of dieselpunk is built from the tension between
+              function and survival. Clothing is shaped by the demands of a world
+              defined by engines, smoke, and constant pressure. Flight jackets,
+              wool coats, and heavy leather become everyday armor—structured
+              silhouettes that protect the body from cold air, debris, and the
+              unpredictable movements of machinery.
+            </p>
+            <p>
+              Materials are worn, weathered, and tactile: scuffed leather,
+              oil‑stained canvas, metal hardware that clinks softly with each step.
+              Accessories serve as both tools and signals. Goggles shield the eyes
+              from exhaust and grit. Belts, harnesses, and reinforced gloves
+              suggest readiness, labor, and vigilance.
+            </p>
+            <p>
+              Even small details—stitching, rivets, Deco‑influenced lines—echo the
+              industrial world that shapes them. The style is not about
+              ornamentation; it is about endurance made visible.
+            </p>
+          </div>
+
+          <div class="text-block">
+            <div class="label">Key Motifs</div>
+            <div class="grid-cards">
+              <div class="card">
+                <div class="card-title">Flight Jackets</div>
+                <div class="card-body">
+                  Heavy, insulated, and strapped—built for altitude, repurposed for
+                  street‑level survival.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">Goggles &amp; Optics</div>
+                <div class="card-body">
+                  Protection against exhaust, sparks, and glare; a visual shorthand
+                  for vigilance.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">Reinforced Seams</div>
+                <div class="card-body">
+                  Visible stitching, rivets, and panels that treat the body like
+                  architecture under load.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">Utility Harnesses</div>
+                <div class="card-body">
+                  Belts, straps, and holsters that carry tools, radios, and
+                  fragments of daily survival.
+                </div>
+              </div>
+            </div>
+
+            <div class="label" style="margin-top:14px;">Spaces that shape the style</div>
+            <div class="grid-cards">
+              <div class="card">
+                <div class="card-title">Factory Floor</div>
+                <div class="card-body">
+                  Heat, noise, and particulate air demand layered, protective
+                  clothing that can withstand abrasion.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">Rail Yard</div>
+                <div class="card-body">
+                  Long nights, metal surfaces, and shifting cargo call for durable
+                  fabrics and high‑visibility details.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">Underground Club</div>
+                <div class="card-body">
+                  Dim light and dense crowds turn armor into performance—clothing as
+                  signal, shield, and stage.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-tagline">Endurance Made Visible</div>
+      </section>
+
+      <!-- CONTENT PAGE 3: MEANING -->
+      <section id="meaning">
+        <div class="section-title-block">
+          <div class="section-title">Meaning</div>
+          <div class="section-subtitle">The Body, Enduring</div>
+        </div>
+
+        <div class="two-col">
+          <div class="text-block">
+            <p>
+              Dieselpunk carries meaning because it asks what it takes to endure a
+              world shaped by machinery, conflict, and constant pressure. It looks
+              backward to an industrial age that promised progress through metal
+              and engines, then reimagines that promise through the lens of
+              survival.
+            </p>
+            <p>
+              In this subculture, clothing becomes a language of resilience: every
+              reinforced seam, every weathered material, every piece of protective
+              gear reflects a negotiation between vulnerability and strength. The
+              aesthetic is not nostalgia—it is critique. It exposes the human cost
+              of industrial ambition and the tension between power and fragility.
+            </p>
+            <p>
+              At the same time, dieselpunk celebrates the intimacy of analog touch,
+              the dignity of craft, and the beauty found in worn surfaces. It
+              values the maker, the repairer, the person who keeps things running
+              even when the system fails.
+            </p>
+          </div>
+
+          <div class="text-block">
+            <div class="label">What endurance reveals</div>
+            <div class="grid-cards">
+              <div class="card">
+                <div class="card-title">Identity</div>
+                <div class="card-body">
+                  Patches, insignia, and customized gear turn survival strategies
+                  into personal signatures.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">Memory</div>
+                <div class="card-body">
+                  Scuffs, repairs, and inherited objects record where the body has
+                  been and what it has survived.
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-title">Survival</div>
+                <div class="card-body">
+                  Layered clothing, improvised tools, and adaptive rituals show how
+                  people live with pressure instead of escaping it.
+                </div>
+              </div>
+            </div>
+
+            <div class="label" style="margin-top:14px;">Machinery as metaphor</div>
+            <p>
+              Gears, engines, and gauges become stand‑ins for stress, capacity, and
+              failure. To repair a machine is to insist that systems can be
+              re‑tuned rather than discarded. To wear dieselpunk is to carry that
+              belief on the body.
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-tagline">Pressure Becomes Identity</div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    Digital microsite sketch · Dieselpunk subculture · The Body as Diesel
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".nav-button");
+    const sections = document.querySelectorAll("main section");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-target");
+
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        sections.forEach((sec) => {
+          sec.classList.toggle("active", sec.id === target);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
